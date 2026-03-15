@@ -64,6 +64,7 @@ CMAKE_BINARY_DIR = /home/sawedup/Documents/projects/sys-vis/build
 
 # The main recursive "all" target.
 all: CMakeFiles/sys-vis.dir/all
+all: CMakeFiles/test-formatter.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -72,6 +73,7 @@ preinstall:
 
 # The main recursive "clean" target.
 clean: CMakeFiles/sys-vis.dir/clean
+clean: CMakeFiles/test-formatter.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -99,6 +101,32 @@ sys-vis: CMakeFiles/sys-vis.dir/rule
 CMakeFiles/sys-vis.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/clean
 .PHONY : CMakeFiles/sys-vis.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test-formatter.dir
+
+# All Build rule for target.
+CMakeFiles/test-formatter.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/sawedup/Documents/projects/sys-vis/build/CMakeFiles --progress-num=11,12,13,14,15 "Built target test-formatter"
+.PHONY : CMakeFiles/test-formatter.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test-formatter.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles 5
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test-formatter.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles 0
+.PHONY : CMakeFiles/test-formatter.dir/rule
+
+# Convenience name for target.
+test-formatter: CMakeFiles/test-formatter.dir/rule
+.PHONY : test-formatter
+
+# clean rule for target.
+CMakeFiles/test-formatter.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/clean
+.PHONY : CMakeFiles/test-formatter.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

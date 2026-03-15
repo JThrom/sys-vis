@@ -4,7 +4,7 @@
 #include <cstdlib>
 #include <cstdio>
 
-GPUMonitor::GPUMonitor() : nvidia_available(false), amd_available(false) {
+GPUMonitor::GPUMonitor() : nvidia_available(false), amd_available(false), rockchip_available(false) {
     detectGPUs();
 }
 
@@ -23,18 +23,42 @@ void GPUMonitor::detectGPUs() {
         amd_available = true;
     }
     
-    std::ifstream amdgpu("/sys/class/drm/card0/device/uevent");
-    if (amdgpu.good()) {
-        GPUInfo intel_gpu;
-        intel_gpu.type = GPUType::Intel;
-        intel_gpu.name = "Intel GPU";
-        intel_gpu.temperature = 0;
-        intel_gpu.usage_percent = 0;
-        intel_gpu.memory_used_gb = 0;
-        intel_gpu.memory_total_gb = 0;
-        intel_gpu.power_watts = 0;
-        intel_gpu.available = true;
-        gpus.push_back(intel_gpu);
+    std::ifstream drm_uevent("/sys/class/drm/card0/device/uevent");
+    if (drm_uevent.is_open()) {
+        std::string line;
+        bool is_rockchip = false;
+        while (std::getline(drm_uevent, line)) {
+            if (line.find("DRIVER=rockchip") != std::string::npos) {
+                is_rockchip = true;
+            }
+        }
+        
+        if (is_rockchip) {
+            GPUInfo rockchip_gpu;
+            rockchip_gpu.type = GPUType::Rockchip;
+            rockchip_gpu.name = "Mali-G610";
+            rockchip_gpu.temperature = 0;
+            rockchip_gpu.usage_percent = 0;
+            rockchip_gpu.frequency_mhz = 0;
+            rockchip_gpu.memory_used_gb = 0;
+            rockchip_gpu.memory_total_gb = 0;
+            rockchip_gpu.power_watts = 0;
+            rockchip_gpu.available = true;
+            gpus.push_back(rockchip_gpu);
+            rockchip_available = true;
+        } else {
+            GPUInfo intel_gpu;
+            intel_gpu.type = GPUType::Intel;
+            intel_gpu.name = "Intel GPU";
+            intel_gpu.temperature = 0;
+            intel_gpu.usage_percent = 0;
+            intel_gpu.frequency_mhz = 0;
+            intel_gpu.memory_used_gb = 0;
+            intel_gpu.memory_total_gb = 0;
+            intel_gpu.power_watts = 0;
+            intel_gpu.available = true;
+            gpus.push_back(intel_gpu);
+        }
     }
     
     if (nvidia_available) {
@@ -198,6 +222,45 @@ void GPUMonitor::readIntel() {
     }
 }
 
+void GPUMonitor::readRockchip() {
+    if (!rockchip_available) return;
+    
+    for (auto& gpu : gpus) {
+        if (gpu.type != GPUType::Rockchip) continue;
+        
+        std::ifstream load_file("/sys/devices/platform/fb000000.gpu/devfreq/fb000000.gpu/load");
+        if (load_file.is_open()) {
+            std::string line;
+            if (std::getline(load_file, line)) {
+                size_t pos = line.find('@');
+                if (pos != std::string::npos) {
+                    gpu.usage_percent = std::stod(line.substr(0, pos));
+                }
+            }
+        }
+        
+        std::ifstream freq_file("/sys/devices/platform/fb000000.gpu/devfreq/fb000000.gpu/cur_freq");
+        if (freq_file.is_open()) {
+            uint64_t freq;
+            freq_file >> freq;
+            gpu.frequency_mhz = freq / 1000000.0;
+        }
+        
+        for (int i = 0; i <= 6; i++) {
+            std::string tz = "/sys/class/thermal/thermal_zone" + std::to_string(i) + "/temp";
+            std::ifstream temp_file(tz);
+            if (temp_file.is_open()) {
+                double temp;
+                temp_file >> temp;
+                if (temp > 0 && temp < 100000) {
+                    gpu.temperature = temp / 1000.0;
+                    break;
+                }
+            }
+        }
+    }
+}
+
 std::vector<GPUInfo> GPUMonitor::getGPUs() {
     update();
     return gpus;
@@ -207,4 +270,5 @@ void GPUMonitor::update() {
     readNVIDIA();
     readAMD();
     readIntel();
+    readRockchip();
 }

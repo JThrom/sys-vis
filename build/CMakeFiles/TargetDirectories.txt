@@ -1,4 +1,6 @@
 /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/sys-vis.dir
+/home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/test-formatter.dir
+/home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/test.dir
 /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/edit_cache.dir
 /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/rebuild_cache.dir
 /home/sawedup/Documents/projects/sys-vis/build/CMakeFiles/list_install_components.dir

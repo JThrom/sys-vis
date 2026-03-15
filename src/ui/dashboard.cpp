@@ -41,6 +41,7 @@ void Dashboard::drawHeader() {
     mvprintw(0, width - os_info.length() - 2, " %s ", os_info.c_str());
     
     mvprintw(1, 0, " Uptime: %s | CPU: %s ", info.uptime.c_str(), info.cpu_model.substr(0, std::min(40, (int)info.cpu_model.length())).c_str());
+    clrtoeol();
     
     for (int i = 2; i < width; i++) {
         mvaddch(2, i, ACS_HLINE);
@@ -54,6 +55,7 @@ void Dashboard::drawCPU() {
     attron(A_BOLD);
     mvprintw(row, 0, " CPU ");
     attroff(A_BOLD);
+    clrtoeol();
     
     attron(COLOR_PAIR(1));
     mvprintw(row, 6, "Usage: %s", formatPercent(cpu.usage_percent).c_str());
@@ -72,6 +74,7 @@ void Dashboard::drawCPU() {
     if (cpu.power > 0) {
         mvprintw(row, 65, "Power: %.1fW", cpu.power);
     }
+    clrtoeol();
     
     row++;
     for (int i = 0; i < std::min(8, (int)cpu.core_usages.size()); i++) {
@@ -89,6 +92,7 @@ void Dashboard::drawGPU() {
     attron(A_BOLD);
     mvprintw(row, 0, " GPU ");
     attroff(A_BOLD);
+    clrtoeol();
     
     for (size_t i = 0; i < gpus.size(); i++) {
         GPUInfo& gpu = gpus[i];
@@ -98,11 +102,13 @@ void Dashboard::drawGPU() {
             case GPUType::NVIDIA: type_str = "NVIDIA"; break;
             case GPUType::AMD: type_str = "AMD"; break;
             case GPUType::Intel: type_str = "Intel"; break;
+            case GPUType::Rockchip: type_str = "Rockchip"; break;
             default: type_str = "Unknown";
         }
         
         if (!gpu.available) {
             mvprintw(row, 6, "No GPU detected");
+            clrtoeol();
             continue;
         }
         
@@ -143,6 +149,7 @@ void Dashboard::drawGPU() {
             attroff(COLOR_PAIR(color));
         }
         
+        clrtoeol();
         row++;
     }
 }
@@ -154,6 +161,7 @@ void Dashboard::drawNPU() {
     attron(A_BOLD);
     mvprintw(row, 0, " NPU ");
     attroff(A_BOLD);
+    clrtoeol();
     
     for (size_t i = 0; i < npus.size(); i++) {
         NPUInfo& npu = npus[i];
@@ -170,6 +178,7 @@ void Dashboard::drawNPU() {
         
         if (!npu.available) {
             mvprintw(row, 6, "No NPU detected");
+            clrtoeol();
             continue;
         }
         
@@ -202,6 +211,7 @@ void Dashboard::drawNPU() {
             mvprintw(row, col, "Mem: %.0f/%.0fMB", npu.memory_used_mb, npu.memory_total_mb);
         }
         
+        clrtoeol();
         row++;
     }
 }
@@ -213,6 +223,7 @@ void Dashboard::drawMemory() {
     attron(A_BOLD);
     mvprintw(row, 0, " MEM ");
     attroff(A_BOLD);
+    clrtoeol();
     
     mvprintw(row, 6, "RAM: %lu/%lu GB (", mem.used_gb, mem.total_gb);
     int color = mem.usage_percent > 90 ? 3 : (mem.usage_percent > 70 ? 2 : 1);
@@ -220,6 +231,7 @@ void Dashboard::drawMemory() {
     printw("%s", formatPercent(mem.usage_percent).c_str());
     attroff(COLOR_PAIR(color));
     printw(")");
+    clrtoeol();
     
     mvprintw(row + 1, 6, "Swap: %lu/%lu GB (", mem.swap_used_gb, mem.swap_total_gb);
     color = mem.swap_percent > 80 ? 3 : (mem.swap_percent > 50 ? 2 : 1);
@@ -227,6 +239,7 @@ void Dashboard::drawMemory() {
     printw("%s", formatPercent(mem.swap_percent).c_str());
     attroff(COLOR_PAIR(color));
     printw(")");
+    clrtoeol();
 }
 
 void Dashboard::drawDisk() {
@@ -236,6 +249,7 @@ void Dashboard::drawDisk() {
     attron(A_BOLD);
     mvprintw(row, 0, " DISK ");
     attroff(A_BOLD);
+    clrtoeol();
     
     for (size_t i = 0; i < disks.size() && i < 4; i++) {
         DiskInfo& disk = disks[i];
@@ -252,6 +266,7 @@ void Dashboard::drawDisk() {
         if (disk.read_bytes_sec > 0 || disk.write_bytes_sec > 0) {
             printw(" R:%s W:%s", formatSpeed(disk.read_bytes_sec).c_str(), formatSpeed(disk.write_bytes_sec).c_str());
         }
+        clrtoeol();
     }
 }
 
@@ -262,6 +277,7 @@ void Dashboard::drawNetwork() {
     attron(A_BOLD);
     mvprintw(row, 0, " NET ");
     attroff(A_BOLD);
+    clrtoeol();
     
     for (size_t i = 0; i < interfaces.size() && i < 4; i++) {
         NetworkMonitor::NetInterface& iface = interfaces[i];
@@ -273,6 +289,7 @@ void Dashboard::drawNetwork() {
         } else {
             printw(" idle");
         }
+        clrtoeol();
     }
 }
 

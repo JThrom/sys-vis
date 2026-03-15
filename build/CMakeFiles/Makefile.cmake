@@ -103,4 +103,5 @@ set(CMAKE_MAKEFILE_PRODUCTS
 # Dependency information for all targets:
 set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/sys-vis.dir/DependInfo.cmake"
+  "CMakeFiles/test-formatter.dir/DependInfo.cmake"
   )

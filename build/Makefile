@@ -65,6 +65,16 @@ CMAKE_BINARY_DIR = /home/sawedup/Documents/projects/sys-vis/build
 #=============================================================================
 # Targets provided globally by CMake.
 
+# Special rule for the target test
+test:
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "Running tests..."
+	/usr/bin/ctest --force-new-ctest-process $(ARGS)
+.PHONY : test
+
+# Special rule for the target test
+test/fast: test
+.PHONY : test/fast
+
 # Special rule for the target edit_cache
 edit_cache:
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --cyan "No interactive CMake dialog available..."
@@ -173,6 +183,19 @@ sys-vis: cmake_check_build_system
 sys-vis/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/build
 .PHONY : sys-vis/fast
+
+#=============================================================================
+# Target rules for targets named test-formatter
+
+# Build rule for target.
+test-formatter: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test-formatter
+.PHONY : test-formatter
+
+# fast build rule for target.
+test-formatter/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/build
+.PHONY : test-formatter/fast
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -324,6 +347,7 @@ src/monitor/system_info.o: src/monitor/system_info.cpp.o
 # target to build an object file
 src/monitor/system_info.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/monitor/system_info.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/monitor/system_info.cpp.o
 .PHONY : src/monitor/system_info.cpp.o
 
 src/monitor/system_info.i: src/monitor/system_info.cpp.i
@@ -332,6 +356,7 @@ src/monitor/system_info.i: src/monitor/system_info.cpp.i
 # target to preprocess a source file
 src/monitor/system_info.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/monitor/system_info.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/monitor/system_info.cpp.i
 .PHONY : src/monitor/system_info.cpp.i
 
 src/monitor/system_info.s: src/monitor/system_info.cpp.s
@@ -340,6 +365,7 @@ src/monitor/system_info.s: src/monitor/system_info.cpp.s
 # target to generate assembly for a file
 src/monitor/system_info.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/monitor/system_info.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/monitor/system_info.cpp.s
 .PHONY : src/monitor/system_info.cpp.s
 
 src/ui/dashboard.o: src/ui/dashboard.cpp.o
@@ -372,6 +398,7 @@ src/utils/formatter.o: src/utils/formatter.cpp.o
 # target to build an object file
 src/utils/formatter.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/utils/formatter.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/utils/formatter.cpp.o
 .PHONY : src/utils/formatter.cpp.o
 
 src/utils/formatter.i: src/utils/formatter.cpp.i
@@ -380,6 +407,7 @@ src/utils/formatter.i: src/utils/formatter.cpp.i
 # target to preprocess a source file
 src/utils/formatter.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/utils/formatter.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/utils/formatter.cpp.i
 .PHONY : src/utils/formatter.cpp.i
 
 src/utils/formatter.s: src/utils/formatter.cpp.s
@@ -388,7 +416,56 @@ src/utils/formatter.s: src/utils/formatter.cpp.s
 # target to generate assembly for a file
 src/utils/formatter.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/sys-vis.dir/build.make CMakeFiles/sys-vis.dir/src/utils/formatter.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/src/utils/formatter.cpp.s
 .PHONY : src/utils/formatter.cpp.s
+
+tests/catch_amalgamated.o: tests/catch_amalgamated.cpp.o
+.PHONY : tests/catch_amalgamated.o
+
+# target to build an object file
+tests/catch_amalgamated.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/catch_amalgamated.cpp.o
+.PHONY : tests/catch_amalgamated.cpp.o
+
+tests/catch_amalgamated.i: tests/catch_amalgamated.cpp.i
+.PHONY : tests/catch_amalgamated.i
+
+# target to preprocess a source file
+tests/catch_amalgamated.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/catch_amalgamated.cpp.i
+.PHONY : tests/catch_amalgamated.cpp.i
+
+tests/catch_amalgamated.s: tests/catch_amalgamated.cpp.s
+.PHONY : tests/catch_amalgamated.s
+
+# target to generate assembly for a file
+tests/catch_amalgamated.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/catch_amalgamated.cpp.s
+.PHONY : tests/catch_amalgamated.cpp.s
+
+tests/formatter_test.o: tests/formatter_test.cpp.o
+.PHONY : tests/formatter_test.o
+
+# target to build an object file
+tests/formatter_test.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/formatter_test.cpp.o
+.PHONY : tests/formatter_test.cpp.o
+
+tests/formatter_test.i: tests/formatter_test.cpp.i
+.PHONY : tests/formatter_test.i
+
+# target to preprocess a source file
+tests/formatter_test.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/formatter_test.cpp.i
+.PHONY : tests/formatter_test.cpp.i
+
+tests/formatter_test.s: tests/formatter_test.cpp.s
+.PHONY : tests/formatter_test.s
+
+# target to generate assembly for a file
+tests/formatter_test.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test-formatter.dir/build.make CMakeFiles/test-formatter.dir/tests/formatter_test.cpp.s
+.PHONY : tests/formatter_test.cpp.s
 
 # Help Target
 help:
@@ -402,7 +479,9 @@ help:
 	@echo "... install/strip"
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
+	@echo "... test"
 	@echo "... sys-vis"
+	@echo "... test-formatter"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
@@ -430,6 +509,12 @@ help:
 	@echo "... src/utils/formatter.o"
 	@echo "... src/utils/formatter.i"
 	@echo "... src/utils/formatter.s"
+	@echo "... tests/catch_amalgamated.o"
+	@echo "... tests/catch_amalgamated.i"
+	@echo "... tests/catch_amalgamated.s"
+	@echo "... tests/formatter_test.o"
+	@echo "... tests/formatter_test.i"
+	@echo "... tests/formatter_test.s"
 .PHONY : help
 
 
