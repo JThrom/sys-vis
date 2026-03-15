@@ -67,8 +67,15 @@ build() {
 test() {
     echo "Running tests..."
     
+    if [ -d "$BUILD_DIR" ] && [ -f "$BUILD_DIR/test-formatter" ]; then
+        echo "=== Running unit tests ==="
+        cd "$BUILD_DIR"
+        ctest --output-on-failure
+        echo ""
+    fi
+    
     if [ -d "$BUILD_DIR" ] && [ -f "$BUILD_DIR/sys-vis" ]; then
-        # Quick test: run for 2 seconds and exit
+        echo "=== Running integration test ==="
         timeout 2 "$BUILD_DIR/sys-vis" -r 0.5 2>&1 || true
         echo "Test complete!"
     else

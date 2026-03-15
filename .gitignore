@@ -1,0 +1,8 @@
+build/
+*.o
+*.so
+*.a
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake

@@ -84,7 +84,7 @@ sudo apt-get install g++ cmake libsensors4-dev libncursesw5-dev
 | Command | Description |
 |---------|-------------|
 | `./startup.sh build` | Build the project |
-| `./startup.sh test` | Run quick test |
+| `./startup.sh test` | Run unit tests + integration test |
 | `./startup.sh run` | Run interactively |
 | `./startup.sh daemon` | Run as service |
 | `./startup.sh clean` | Clean build artifacts |

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <string>
+#include <cstdint>
 
 struct SystemInfo {
     std::string hostname;
@@ -9,6 +10,8 @@ struct SystemInfo {
     std::string uptime;
     std::string cpu_model;
 };
+
+std::string getUptimeString(uint64_t uptime_sec);
 
 class SystemInfoGetter {
 public:

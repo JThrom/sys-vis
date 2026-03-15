@@ -287,10 +287,17 @@ sudo apt-get install rocm-smi
 # Using the startup script (recommended)
 ./startup.sh build
 
+# Run tests
+./startup.sh test
+
 # Manual build
 mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
 make -j$(nproc)
+
+# Run unit tests only
+cd build && ctest --output-on-failure
+./build/test-formatter
 ```
 
 ---
@@ -304,6 +311,9 @@ sys-vis/
 ├── AGENTS.md               # Documentation for AI agents
 ├── CMakeLists.txt          # CMake build configuration
 ├── startup.sh              # Build/test/run script
+├── tests/                  # Unit tests (Catch2)
+│   ├── formatter_test.cpp
+│   └── catch_amalgamated.*
 ├── include/
 │   ├── monitor/
 │   │   ├── cpu_monitor.h

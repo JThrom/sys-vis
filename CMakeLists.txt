@@ -57,3 +57,24 @@ target_link_libraries(sys-vis
 )
 
 install(TARGETS sys-vis DESTINATION bin)
+
+# Tests
+enable_testing()
+
+set(TEST_SOURCES
+    tests/formatter_test.cpp
+    tests/catch_amalgamated.cpp
+    src/utils/formatter.cpp
+    src/monitor/system_info.cpp
+)
+
+add_executable(test-formatter ${TEST_SOURCES})
+
+target_include_directories(test-formatter PRIVATE
+    ${CMAKE_SOURCE_DIR}/include
+    ${CMAKE_SOURCE_DIR}/tests
+)
+
+target_link_libraries(test-formatter pthread dl)
+
+add_test(NAME formatter_test COMMAND test-formatter)
