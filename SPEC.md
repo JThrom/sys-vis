@@ -33,7 +33,8 @@
 | CPU/System Temps | libsensors (lm-sensors) |
 | NVIDIA GPU | nvidia-smi CLI wrapper |
 | AMD GPU | rocm-smi CLI wrapper |
-| Intel GPU | sysfs interfaces |
+| Rockchip GPU | sysfs (Mali-G610) |
+| Rockchip NPU | sysfs (RK3588) |
 | NPU Monitoring | sysfs, xrt-smi |
 | UI Framework | ncursesw |
 
@@ -49,8 +50,8 @@ sys-vis
 │   ├── main.cpp                 # Entry point, signal handling, daemonization
 │   ├── monitor/
 │   │   ├── cpu_monitor.cpp/h    # CPU usage, frequency, temperature, power
-│   │   ├── gpu_monitor.cpp/h    # NVIDIA, AMD, Intel GPU detection & metrics
-│   │   ├── npu_monitor.cpp/h    # AMD XDNA, Intel Movidius, generic NPU
+│   │   ├── gpu_monitor.cpp/h    # NVIDIA, AMD, Intel, Rockchip GPU detection & metrics
+│   │   ├── npu_monitor.cpp/h    # Rockchip, AMD XDNA, Intel Movidius, generic NPU
 │   │   ├── memory_monitor.cpp/h # RAM and swap usage
 │   │   ├── disk_network_monitor.cpp/h # Disk I/O and network throughput
 │   │   └── system_info.cpp/h    # Hostname, OS, kernel, uptime
@@ -104,12 +105,23 @@ sys-vis
 - Utilization (%)
 - VRAM used (bytes)
 
+**Rockchip Mali-G610** (via sysfs):
+- GPU name (Mali-G610)
+- Temperature (°C) - via thermal zones
+- Utilization (%) - via devfreq load
+- Frequency (MHz) - via devfreq cur_freq
+
 ### NPU Monitoring
 
 **Supported NPU Types**:
+- Rockchip NPU (via /dev/rknpu_dev or sysfs)
 - AMD XDNA NPU (via xrt-smi)
 - Intel Movidius (via sysfs)
 - Generic NPUs (via /sys/class/accel)
+
+**Rockchip NPU** (RK3588):
+- Temperature (°C) - via thermal zones
+- Frequency (MHz) - via devfreq
 
 | Metric | Source | Description |
 |--------|--------|-------------|
